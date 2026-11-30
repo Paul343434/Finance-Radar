@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Interaktiver Marktmonitor für Pump.fun und PumpSwap auf Solana.">
+<meta name="theme-color" content="#141414">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<title>Finance Radar · Marktmonitor und Handelssimulation</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#141414;--line:#333333;--text:#f5f5f5;--muted:#b8b8b8;--positive:#ffffff;--negative:#bcbcbc;--link:#e3e3e3;font:16px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#292929 0,transparent 36rem),var(--bg);color:var(--text)}button,input,select{font:inherit}button,a,input,select{outline-offset:4px}a{color:var(--link)}button{cursor:pointer}button:disabled{opacity:.6;cursor:wait}header,main{max-width:1440px;margin:auto;padding-inline:clamp(16px,4.2vw,70px)}header{height:72px;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:1.08rem;font-weight:800;display:flex;align-items:center;gap:10px;letter-spacing:-.03em}.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--positive);color:#101010;font-size:23px}.header-meta{display:flex;gap:12px;align-items:center}.pill{font:600 .82rem ui-monospace,monospace;border:1px solid var(--line);padding:7px 10px;border-radius:999px;color:var(--muted);white-space:nowrap}.live{color:var(--positive)}.ticker{border-block:1px solid var(--line);background:#101010}.ticker-inner{margin:auto;max-width:1440px;padding-inline:clamp(16px,4.2vw,70px);display:flex;overflow:auto;scrollbar-width:thin}.ticker button{display:flex;align-items:center;flex:0 0 auto;gap:12px;min-height:49px;padding:0 19px;border:0;border-right:1px solid var(--line);color:var(--text);background:transparent;font-size:.86rem}.ticker button:first-child{padding-left:0}.up{color:var(--positive)}.down{color:var(--negative)}.muted{color:var(--muted)}.intro{padding:43px 0 24px;display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.5rem,6.5vw,5rem);letter-spacing:-.085em;line-height:1}h2{font-size:1.2rem;letter-spacing:-.025em}h3{font-size:.95rem}.intro p{margin-top:12px;color:var(--muted)}.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.button,.control,select,input{border:1px solid var(--line);border-radius:8px;background:#0d0d0d;color:var(--text);padding:9px 12px;min-height:40px}.button:hover,.tab:hover,.ticker button:hover,.asset:hover{background:#282828}.primary{background:var(--positive);color:#111111;border-color:var(--positive);font-weight:750}.primary:hover{background:#dedede}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.kpi,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px}.kpi{padding:16px 17px}.kpi span{display:block;color:var(--muted);font-size:.87rem}.kpi strong{display:block;margin-top:5px;font-size:clamp(1.25rem,2.7vw,1.9rem);letter-spacing:-.055em;overflow-wrap:anywhere}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:14px;align-items:start}.panel{min-width:0;overflow:hidden}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 16px;flex-wrap:wrap}.tabs{display:flex;gap:2px;background:#0d0d0d;border:1px solid var(--line);border-radius:9px;padding:3px}.tab{border:0;background:transparent;color:var(--muted);border-radius:6px;padding:6px 9px;font-size:.87rem}.tab[aria-pressed=true]{background:#303030;color:var(--positive)}.filters{display:flex;gap:8px;padding:0 16px 14px;flex-wrap:wrap}.filters input{flex:1;min-width:130px}.filters input,.filters select{font-size:.9rem}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:10px;text-align:right;border-top:1px solid var(--line);font-size:.86rem}th{color:var(--muted);font-weight:550;background:#101010}th:first-child,td:first-child{text-align:left;padding-left:16px}th:last-child,td:last-child{padding-right:16px}tr.active td{background:#242424}tr:hover td{background:#202020}.asset{display:inline-flex;align-items:center;gap:9px;border:0;background:transparent;color:var(--text);padding:4px;text-align:left;border-radius:6px}.asset b,.asset small{display:block}.asset small{color:var(--muted);font-size:.75rem;max-width:125px;overflow:hidden;text-overflow:ellipsis}.token-icon{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:var(--token-color,#3a3a3a);color:#fff;font-weight:700;font-size:.72rem;flex-shrink:0}.star{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:6px;font-size:1.2rem;line-height:1;padding:5px}.star[aria-pressed=true]{color:#ffffff}.star:hover{border-color:var(--line)}.empty{padding:23px 16px;color:var(--muted)}.detail{padding:17px;display:grid;gap:16px}.detail .panel-head{padding:0}.detail-price{font-size:clamp(1.55rem,3.6vw,2.6rem);letter-spacing:-.055em;font-weight:800;word-break:break-word}.detail-label{font-size:.83rem;color:var(--muted)}.bars{display:grid;gap:9px}.bar-row{display:grid;grid-template-columns:32px 1fr 68px;align-items:center;gap:7px;font-size:.8rem}.bar-track{height:9px;position:relative;border-radius:9px;background:#252525;overflow:hidden}.bar-track:after{content:'';position:absolute;left:50%;height:100%;width:1px;background:#8f8f8f}.bar{height:100%;position:absolute;border-radius:8px}.bar-row .value{text-align:right}.subpanel{padding:13px 0 0;border-top:1px solid var(--line)}.trend{display:block;width:100%;height:108px;background:#0d0d0d;border:1px solid var(--line);border-radius:8px;margin:8px 0}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.detail-grid div{border:1px solid var(--line);padding:9px;border-radius:7px}.detail-grid strong{display:block;margin-top:3px}.alert-form{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.alert-form input{width:120px;flex:1}.alert-form button,.detail .button{font-size:.87rem}.alert-list{display:grid;gap:6px;margin-top:9px}.alert-item{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:.83rem}.alert-item button{padding:4px 8px;min-height:30px}.notice{padding:9px 0;font-size:.85rem;color:var(--muted);min-height:35px}.toast{color:var(--positive);border:1px solid #767676;background:#202020;padding:10px 13px;border-radius:8px;margin:0 0 13px}.footer{display:flex;gap:10px 20px;flex-wrap:wrap;margin:20px 0 38px;color:var(--muted);font-size:.83rem}.links{display:flex;gap:12px;flex-wrap:wrap;font-size:.85rem}.detail-actions{display:flex;gap:5px;align-items:center}[hidden]{display:none!important}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.detail{grid-template-columns:1fr 1fr}.detail .panel-head,.detail .links{grid-column:1/-1}.detail .subpanel:nth-last-child(2){grid-column:1/-1}}
+@media(max-width:550px){header{height:62px}.header-meta .optional{display:none}.intro{padding-top:28px}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:12px}.detail{grid-template-columns:1fr}.ticker button{padding:0 12px}th,td{padding:9px 7px}.asset small{max-width:80px}}
+:root{--text:#fff;--muted:#e1e1e1;--negative:#e6e6e6;--link:#fff}
+.intro p,.detail-label,.asset small,.footer{color:#e5e5e5}.tab{color:#e1e1e1}.tab[aria-pressed=true]{font-weight:750}.detail h3{font-size:1rem}.detail .detail-label{font-size:.88rem}.detail-grid strong{font-variant-numeric:tabular-nums}.detail-grid .data-value{overflow-wrap:anywhere}.detail .market-breakdown,.detail .pool-data{grid-column:1/-1}.market-breakdown .table-scroll{margin-top:10px;border:1px solid var(--line);border-radius:8px}.market-breakdown th,.market-breakdown td{padding:9px}.market-breakdown tr:first-child th{border-top:0}.market-breakdown tbody th{background:transparent;color:#fff}.pool-data .detail-grid{margin-top:10px}
+.app-nav{display:flex;gap:6px;overflow:auto;border-bottom:1px solid var(--line);padding:10px 0;margin-top:8px}.app-nav a{border:1px solid transparent;text-decoration:none;padding:9px 13px;border-radius:8px;font-weight:650;white-space:nowrap}.app-nav a[aria-current=page]{background:#fff;color:#111}.app-nav a:not([aria-current]):hover{background:#242424}.app-view>.intro{padding-top:32px}.app-view h1{font-size:clamp(2.4rem,6vw,4.6rem)}.view-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}.wide-panel{padding:18px}.wide-panel>p{margin-top:8px;line-height:1.55}.wide-panel form{display:flex;align-items:end;gap:8px;flex-wrap:wrap;margin-top:14px}.wide-panel label{display:grid;gap:6px;flex:1;min-width:min(100%,200px)}.wide-panel input{width:100%;min-width:0}.wide-panel .detail-grid{margin-top:12px}.app-view .table-scroll{margin-top:12px}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere}.compact-list{list-style:none;padding:0;margin:12px 0 0}.compact-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.compact-list .button{padding:5px 8px;min-height:32px;font-size:.84rem}.wide-panel table th:first-child,.wide-panel table td:first-child{padding-left:0}.local-note{font-size:.88rem;color:#ddd}.summary-line{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+</style>
+<style>
+:root{--surface:#0d0d0d;--accent:#fff;--accent-text:#151515;--gain:#46dc9a;--loss:#ff7788;--glow:#292929}
+body{background:radial-gradient(ellipse at 80% 0,var(--glow) 0,transparent 36rem),var(--bg)}
+.up{color:var(--gain)}.down{color:var(--loss)}.primary,.app-nav a[aria-current=page]{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}.primary:hover{opacity:.86;background:var(--accent)}
+.ticker,.tabs,.button:not(.primary),.control,select,input,th,.trend{background:var(--surface);color:var(--text)}
+.intro p,.detail-label,.asset small,.footer,.local-note,.tab{color:var(--muted)}
+.market-link{appearance:none;background:transparent;color:inherit;border:0;text-align:left;padding:7px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.chart-panel{margin-top:14px}.chart-area{height:clamp(340px,65vh,600px);position:relative;margin-top:12px}.chart-area canvas,.chart-area iframe{width:100%;height:100%;border:0}.chart-readout{font-variant-numeric:tabular-nums;margin:10px 0;min-height:1.5em}
+.chart-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chart-controls button[aria-pressed=true]{border-color:var(--accent)}
+.catalog{max-height:460px;overflow:auto}.catalog th{position:sticky;top:0}.account-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.account-controls a{text-decoration:none}.theme-options{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.theme-options select{width:100%}.theme-options input[type=color]{height:43px;max-width:95px;padding:4px}.stock-count{color:var(--muted);font-size:.875rem}
+html[data-theme=hell]{color-scheme:light;--bg:#f4f3ef;--panel:#fff;--surface:#f7f6f2;--line:#c9c6bd;--text:#171717;--muted:#494842;--glow:#e3ddcf;--accent:#24201b;--accent-text:#fff;--link:#222;--gain:#006c44;--loss:#a31837}
+html[data-theme=nacht]{--bg:#07111d;--panel:#0d1a2a;--surface:#0a1422;--line:#2c4562;--text:#f4f8ff;--muted:#c0d0e7;--glow:#233f60;--accent:#99d0ff;--link:#b4dcff}
+html[data-theme=wald]{--bg:#0b1712;--panel:#10231b;--surface:#0d1d16;--line:#325845;--text:#f1fff7;--muted:#c3dfcf;--glow:#24483a;--accent:#9ce7bc;--link:#b3f3cb}
+html[data-theme=violett]{--bg:#160e20;--panel:#23172f;--surface:#1c1127;--line:#51416a;--text:#fff6ff;--muted:#decee9;--glow:#40285d;--accent:#e0bbff;--link:#ead1ff}
+html[data-theme=hell] tr.active td,html[data-theme=hell] tr:hover td,html[data-theme=hell] .tab[aria-pressed=true]{background:#e8e4da;color:#222}
+html[data-theme=hell] .market-breakdown tbody th{color:#222}
+.app-nav{position:sticky;top:0;z-index:5;background:var(--bg);margin-top:0;scrollbar-width:thin}
+.app-nav a{min-height:44px;display:grid;place-items:center}
+.admin-entry{display:inline-block;text-decoration:none}
+.app-view h1{font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.06em}
+.app-view>.intro{padding-top:27px;padding-bottom:14px}.intro p{line-height:1.45;margin-top:8px}
+.small-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}.small-tools .notice{margin-right:auto}.small-tools .button{font-size:.875rem}
+.disclosure{border-top:1px solid var(--line);padding-top:10px;grid-column:1/-1}
+.disclosure>summary{cursor:pointer;min-height:38px;display:list-item;padding:6px 0;font-weight:650}
+.disclosure .subpanel{border-top:0}.disclosure .market-breakdown{padding-top:4px}
+.layout > .detail{scroll-margin-top:68px}.asset{min-height:42px}
+@media(max-width:550px){
+  .app-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;overflow:visible}
+  .app-nav:has(#admin-nav:not([hidden])){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .app-nav a{white-space:normal;text-align:center;padding:6px 2px;font-size:.81rem;line-height:1.15}
+  .app-view>.intro{padding-top:20px}.small-tools .notice{width:100%;margin:0;padding:4px 0;min-height:0}
+  .small-tools .button{min-height:38px;padding:7px 9px}
+  #view-krypto .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi span{font-size:.83rem}
+  #view-krypto .layout>section:first-child table th:nth-child(4),#view-krypto .layout>section:first-child table td:nth-child(4){display:none}
+  #view-boerse .exchange-quotes th:nth-child(n+4),#view-boerse .exchange-quotes td:nth-child(n+4){display:none}
+}
+</style>
+<style>
+dialog::backdrop{background:rgb(0 0 0 / .66)}
+.mobile-sheet{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:0;overscroll-behavior:contain}
+#mode-label{display:flex;align-items:center;gap:7px}.feed-dot{width:9px;height:9px;border-radius:50%;background:#666}.feed-active .feed-dot{background:#ff293e;box-shadow:0 0 11px #ff293e}.feed-active #mode-text{color:#ff5160}#coin-draft{white-space:pre-wrap;margin-top:12px}
+.coin-fields{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));align-items:start!important}.coin-fields textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit;padding:9px}.coin-field-wide{grid-column:1/-1}
+.mobile-sheet-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.mobile-sheet-bar form{margin:0}.mobile-sheet .detail{display:grid;border:0;border-radius:0}
+body:has(.mobile-sheet[open],#pair-chart-dialog[open]){overflow:hidden}
+@media(max-width:700px){
+  header,main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .app-nav,.app-nav:has(#admin-nav:not([hidden])){position:fixed;inset:auto 0 0;z-index:9;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;overflow:visible;margin:0;padding:6px max(5px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));border:0;border-top:1px solid var(--line);background:var(--panel);box-shadow:0 -8px 26px rgb(0 0 0 / .21)}
+  .app-nav:has(#admin-nav:not([hidden])){grid-template-columns:repeat(7,minmax(0,1fr))}
+  .app-nav [data-view=simulation]{font-size:.64rem}
+  .app-nav a{min-width:0;min-height:48px;padding:4px 2px;font-size:clamp(.65rem,2.7vw,.85rem);line-height:1.12;text-align:center;white-space:normal;overflow-wrap:anywhere}
+  .filters{display:grid;grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1;width:100%}.filters select{min-width:0;width:100%}
+  input,select,.button{min-height:44px}.star{min-width:44px;min-height:44px}
+  .layout>#detail{display:none}.mobile-sheet{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:none;max-height:calc(100dvh - max(24px,env(safe-area-inset-top)));border-radius:18px 18px 0 0;overflow:auto;padding-bottom:env(safe-area-inset-bottom)}
+  .mobile-sheet .detail{grid-template-columns:1fr;gap:13px}.mobile-sheet .detail>*{min-width:0}
+  #pair-chart-dialog{width:calc(100% - 16px)!important;max-height:calc(100dvh - 24px);padding:12px}
+  #pair-chart-dialog .chart-area{height:min(66dvh,520px)}
+  .chart-area{height:clamp(280px,57dvh,520px)}
+  .table-scroll{overscroll-behavior-inline:contain}
+}
+</style>
+<style>
+.sim-dashboard{--sim-bg:#101415;--sim-surface:#191f20;--sim-line:#343e3f;--sim-muted:#b6c1bf;background:var(--sim-bg);color:#f4f7f6;border:1px solid var(--sim-line);border-radius:24px;padding:clamp(14px,3vw,32px);margin-bottom:18px}
+.sim-dashboard .sim-heading{padding:0 0 20px;margin:0;gap:12px;flex-wrap:wrap}
+.sim-dashboard .sim-heading h1{font-size:clamp(28px,5vw,46px);letter-spacing:-.04em}
+.sim-dashboard p,.sim-dashboard dt{color:var(--sim-muted)}
+.sim-live{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;border:1px solid var(--sim-line);border-radius:999px;padding:7px 12px;width:max-content}
+.sim-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#687372}
+.sim-live[data-live="true"]::before{background:#ff636e;box-shadow:0 0 10px #ff636e}
+.sim-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.sim-metrics>div,.sim-dashboard .panel{background:var(--sim-surface);border:1px solid var(--sim-line);border-radius:14px;color:inherit;min-width:0}
+.sim-metrics>div{padding:12px 15px}
+.sim-metrics dt{font-size:.82rem}
+.sim-metrics dd{margin:5px 0 0;font-size:clamp(1.05rem,3vw,1.9rem);font-weight:750;font-variant-numeric:tabular-nums}
+.sim-board{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.sim-dashboard .sim-picks{margin-top:12px}
+.sim-curve{min-height:235px;display:flex;flex-direction:column;justify-content:flex-start}
+.sim-curve #sim-chart-empty{margin:auto 0;text-align:center;padding:22px 4px}
+.sim-curve canvas{width:100%;height:175px}
+.sim-dashboard .notice{background:#111718;border-color:var(--sim-line);color:#e2ece9}
+.sim-dashboard a{color:#b4efcc}
+.sim-dashboard .button{background:#242d2d;border-color:#485756;color:#f4f7f6}
+.sim-dashboard .summary-line{flex-wrap:wrap;gap:8px}
+@media(max-width:680px){.sim-board{grid-template-columns:minmax(0,1fr)}.sim-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.sim-metrics>div:last-child{grid-column:1/-1}.sim-dashboard .panel{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mark" aria-hidden="true">◈</span> Finance Radar</div><div class="header-meta"><span class="pill" id="mode-label"><span class="feed-dot" aria-hidden="true"></span><span id="mode-text">Aus</span></span></div></header>
+<div class="ticker"><div class="ticker-inner" id="ticker"><span class="notice">Marktübersicht wird geladen …</span></div></div>
+<main>
+<nav class="app-nav" aria-label="App-Bereiche">
+  <a href="#krypto" data-view="krypto" aria-current="page">Pump.fun</a>
+  <a href="#boerse" data-view="boerse">Krypto-Börse</a>
+  <a href="#aktien" data-view="aktien">Aktien</a>
+  <a href="#wallet" data-view="wallet">Wallet</a>
+  <a href="#simulation" data-view="simulation">Simulation</a>
+  <a href="#konto" data-view="konto">Konto</a>
+  <a id="admin-nav" href="#admin" data-view="admin" hidden>Admin</a>
+</nav>
+<div id="view-krypto" class="app-view">
+<section class="intro"><div><h1>Pump.fun</h1><p>Tippe auf einen Token für den Chart oder auf ★, um ihn zu merken.</p></div></section>
+<p class="notice" id="install-help" role="status" hidden>Öffne das Browsermenü und wähle „Zum Startbildschirm hinzufügen“ oder „App installieren“.</p>
+<div class="small-tools"><p class="notice" id="status" role="status">Kurse werden geladen …</p><button class="button" id="refresh">Kurse neu laden</button><button class="button" id="mode-toggle">Demo öffnen</button><button class="button" id="install" hidden>App installieren</button></div>
+<p class="toast" id="toast" role="status" hidden></p>
+<section class="kpis" aria-label="Marktkennzahlen">
+<div class="kpi"><span>Tokens im Überblick</span><strong id="count">–</strong></div>
+<div class="kpi"><span>Handelsvolumen · 24 Std.</span><strong id="volume">–</strong></div>
+<div class="kpi"><span>Liquidität</span><strong id="liquidity">–</strong></div>
+<div class="kpi"><span>Stärkstes Plus · 1 Std.</span><strong id="leader">–</strong></div>
+</section>
+<div class="layout">
+<section class="panel"><div class="panel-head"><h2>Tokens</h2><div class="tabs" aria-label="Ansicht"><button id="all" class="tab" aria-pressed="true">Alle</button><button id="saved" class="tab" aria-pressed="false">Gemerkt</button></div></div>
+<div class="filters"><input type="search" id="search" aria-label="Tokens suchen" placeholder="Name, Symbol oder Mint suchen"><select id="category" aria-label="Token-Kategorie"><option value="all">Alle Kategorien</option><option value="Pump.fun">Pump.fun</option><option value="PumpSwap">PumpSwap</option><option value="up">Gewinner · 1 Std.</option><option value="down">Verlierer · 1 Std.</option></select><select id="sort" aria-label="Sortierung"><option value="volume">Volumen · 24 Std.</option><option value="liquidity">Liquidität</option><option value="change">Kursänderung · 1 Std.</option><option value="trades">Trades · 1 Std.</option></select></div>
+<div class="table-scroll"><table><thead><tr><th scope="col">Token</th><th scope="col">Kurs (USD)</th><th scope="col">1 Std.</th><th scope="col">Volumen 24 Std.</th><th scope="col"><span aria-label="Watchlist">★</span></th></tr></thead><tbody id="rows"></tbody></table></div><p class="empty" id="empty" hidden></p></section>
+<section class="panel detail" id="detail" aria-label="Token-Details"><p class="muted">Wähle einen Token aus, um seine Marktdaten zu sehen.</p></section>
+</div>
+<footer class="footer"><span>Kursabruf alle 2 Sek. im sichtbaren Tab · neue Profile alle 30 Sek.</span><a href="https://docs.dexscreener.com/api/reference" target="_blank" rel="noopener noreferrer">Datenquelle</a></footer>
+</div>
+<div id="view-boerse" class="app-view" hidden>
+  <section class="intro"><div><h1>Krypto-Börse</h1><p>Suche einen Coin oder tippe auf ein Handelspaar, um seinen Chart zu öffnen.</p></div><button id="exchange-refresh" class="button">Kurse neu laden</button></section>
+  <section class="panel wide-panel">
+    <div class="summary-line"><h2>Kraken Spotmarkt</h2><select id="exchange-category" aria-label="Börsenkategorie"><option value="all">Alle Paare</option><option value="core">Große Kryptowährungen</option><option value="alt">Altcoins</option><option value="stable">Stablecoins</option></select></div>
+    <form id="exchange-search-form"><label>Kryptopaare durchsuchen<input id="exchange-search" type="search" placeholder="z. B. SOL, USDC oder ETH/EUR"></label><button class="button" type="submit">Suchen</button></form>
+    <p id="exchange-status" class="notice" role="status"></p>
+    <div class="table-scroll"><table class="exchange-quotes"><thead><tr><th scope="col">Paar</th><th scope="col">Kurs</th><th scope="col" title="Seit Tagesbeginn (UTC)">Heute</th><th scope="col">Kaufgebot</th><th scope="col">Verkaufsangebot</th><th scope="col">Tagestief · Tageshoch</th></tr></thead><tbody id="exchange-rows"></tbody></table></div>
+    <div id="exchange-directory" hidden>
+      <p class="notice" id="exchange-directory-status" role="status"></p>
+      <div class="catalog table-scroll"><table><thead><tr><th scope="col">Handelspaar</th><th scope="col">Chart</th></tr></thead><tbody id="exchange-directory-rows"></tbody></table></div>
+    </div>
+  </section>
+  <section id="exchange-chart-panel" class="panel wide-panel chart-panel" hidden>
+    <div class="summary-line"><h2 id="exchange-chart-title"></h2><div class="chart-controls" id="exchange-intervals"></div></div>
+    <p class="chart-readout" id="exchange-chart-readout" role="status"></p><div class="chart-area"><canvas id="exchange-chart" tabindex="0" aria-label="Kurskerzen. Pfeiltasten zum Auswählen einer Kerze."></canvas></div>
+    <p class="local-note">Tippe auf eine Kerze, um die Kurse für diesen Zeitpunkt zu sehen.</p>
+  </section>
+</div>
+<div id="view-aktien" class="app-view" hidden>
+  <section class="intro"><div><h1>Aktien</h1><p>Suche eine Aktie und tippe auf ihren Namen, um den Chart zu öffnen.</p></div></section>
+  <section class="panel wide-panel">
+    <form id="stock-search-form"><label>Aktie suchen<input id="stock-search" type="search" minlength="2" maxlength="60" placeholder="z. B. Apple, AAPL oder XETR:SAP" required></label><button class="button primary" type="submit">Suchen</button></form>
+    <p id="stock-status" class="notice" role="status">Für internationale Aktien kannst du auch die Suche direkt im Chart nutzen.</p>
+    <div class="catalog table-scroll" id="stock-results" hidden><table><thead><tr><th scope="col">Symbol</th><th scope="col">Unternehmen oder Fonds</th><th scope="col">Börse</th></tr></thead><tbody id="stock-rows"></tbody></table></div>
+  </section>
+  <section class="panel wide-panel chart-panel"><div class="summary-line"><h2>Aktienchart</h2><span class="stock-count">Internationale Suche im Chart</span></div>
+    <details class="disclosure"><summary>Börsenkürzel direkt eingeben</summary><form id="stock-symbol-form"><label>Symbol mit Börse<input id="stock-symbol" maxlength="40" placeholder="z. B. XETR:SAP" required></label><button class="button" type="submit">Chart öffnen</button></form></details>
+    <div class="chart-area" id="stock-chart"></div><p class="local-note"><a id="stock-outside" target="_blank" rel="noopener noreferrer">Chart auf TradingView öffnen</a> · Je nach Börse können Daten verzögert sein.</p>
+  </section>
+</div>
+<div id="view-wallet" class="app-view" hidden>
+  <section class="intro"><div><h1>Wallet</h1><p>Sieh nach, wie viel SOL und welche Tokens auf einer Solana-Adresse liegen.</p></div></section>
+  <div class="view-grid">
+    <section class="panel wide-panel">
+      <h2>Wallet ansehen</h2>
+      <form id="wallet-form"><label>Öffentliche Solana-Adresse<input id="wallet-input" placeholder="Wallet-Adresse einfügen" required maxlength="44" spellcheck="false" autocomplete="off"></label><button id="wallet-load" class="button primary" type="submit">Bestand laden</button></form>
+      <p class="local-note">Kopiere die öffentliche Empfangsadresse aus deiner Wallet. Für die Abfrage wird sie an einen öffentlichen Solana-Datendienst gesendet.</p>
+      <p id="wallet-status" class="notice" role="status"></p>
+      <button id="wallet-clear" class="button" type="button" hidden>Adresse entfernen</button>
+    </section>
+    <section class="panel wide-panel"><h2>Bestand</h2><div id="wallet-summary" class="detail-grid"></div>
+      <div class="table-scroll"><table><thead><tr><th scope="col">Token-Mint</th><th scope="col">Menge</th></tr></thead><tbody id="wallet-rows"></tbody></table></div>
+      <p id="wallet-empty" class="local-note">Lade eine Adresse, um ihre Bestände zu sehen.</p>
+    </section>
+  </div>
+</div>
+<div id="view-simulation" class="app-view" hidden>
+  <div class="sim-dashboard">
+  <section class="intro sim-heading"><div><h1>Simulation</h1><p>Marktanalyse und Strategietests für Finance Radar</p></div><div class="sim-live" id="sim-live">Wird geprüft</div></section>
+  <dl class="sim-metrics">
+    <div><dt>Handelspaare im Scan</dt><dd id="scan-pairs">–</dd></div>
+    <div><dt>Passende Coins</dt><dd id="scan-matches">–</dd></div>
+    <div><dt>Letzter Scan</dt><dd id="scan-time">–</dd></div>
+  </dl>
+  <div class="sim-board">
+  <section class="panel wide-panel sim-curve">
+    <h2>Simulierter Kapitalverlauf</h2>
+    <p id="sim-chart-empty" class="local-note">Starte einen Strategietest, um den Kapitalverlauf zu sehen.</p>
+    <canvas id="sim-chart" role="img" aria-label="Simulierter Kapitalverlauf" hidden></canvas>
+    <p id="sim-chart-caption" class="local-note" hidden></p>
+  </section>
+  <section class="panel wide-panel sim-monitor">
+    <div class="summary-line"><h2>Marktaktivität</h2><button class="button" type="button" id="scan-refresh">Aktualisieren</button></div>
+    <p id="scan-status" class="notice" role="status">Letzten Scan abrufen …</p>
+    <p><a href="#simulation" id="sim-setup-link">Zum Strategietest ↓</a></p>
+  </section>
+  </div>
+  <section class="panel wide-panel sim-picks">
+    <h2>Vorschläge aus dem Markt-Scan</h2>
+    <div class="view-grid" id="scan-results"><p class="local-note">Letzten Scan abrufen …</p></div>
+    <details class="disclosure"><summary>So werden die Vorschläge ausgewählt</summary><p class="local-note">Der Server prüft etwa alle fünf Minuten aktuelle Solana-Profile von DEX Screener. Ein Pump.fun- oder PumpSwap-Paar braucht mindestens 20.000 USD Liquidität, 5.000 USD Volumen und 20 Trades in der letzten Stunde. Es braucht mehr Käufe als Verkäufe und einen Kursanstieg von höchstens 20 %. Bis zu fünf Treffer werden mit echten Stundenkerzen und 1 % Kosten je simuliertem Kauf oder Verkauf rückgetestet. Angezeigt werden nur positive Rücktests mit aktivem Trendfilter. Die Quelle deckt einen Ausschnitt des Markts ab.</p></details>
+  </section>
+  </div>
+  <div class="view-grid">
+    <section class="panel wide-panel">
+      <h2>Strategie im Rückblick</h2>
+      <form id="simulation-form">
+        <label>Datenquelle<select id="sim-source"><option value="kraken">Krypto · Kraken</option><option value="pump">Pump.fun und PumpSwap</option><option value="csv">Aktie oder Krypto · CSV</option></select></label>
+        <label id="sim-pair-label">Paar<input id="sim-pair" value="XBTUSD" maxlength="24"></label>
+        <label id="sim-file-label" hidden>Kursdatei<input id="sim-file" type="file" accept=".csv,text/csv"></label>
+        <label id="sim-pump-label" hidden>Coin-Adresse oder Pump.fun-Link<input id="sim-pump" maxlength="160" placeholder="Pump.fun-Link oder Solana-Adresse" autocomplete="off"></label>
+        <label>Startkapital in Paareinheit<input id="sim-budget" type="number" min="10" max="1000000" value="1000" required></label>
+        <label>Kosten je Kauf oder Verkauf in %<input id="sim-fee" type="number" min="0" max="5" step=".01" value=".25" required></label>
+        <button class="button primary" id="sim-run" type="submit">Simulation starten</button>
+      </form>
+      <p class="local-note" id="sim-help">Kraken liefert Tageskurse. Für Aktien lade eine CSV mit den Spalten Date, Open und Close hoch.</p>
+      <p id="sim-status" role="status" class="notice"></p>
+      <div id="sim-result" class="detail-grid"></div>
+    </section>
+    <section class="panel wide-panel">
+      <h2>Automatischer Test-Bot</h2><p>Prüft beim Cloudflare-Zeitplan auch bei geschlossener App. Alle Käufe und Verkäufe sind simuliert.</p>
+      <form id="paper-form">
+        <label>Kraken-Paar<input id="paper-pair" value="XBTUSD" maxlength="24" required></label>
+        <label>Kaufen bei höchstens<input id="paper-buy" type="number" min=".00000001" step="any" placeholder="Kurs in der Paareinheit" required></label>
+        <label>Verkaufen ab<input id="paper-sell" type="number" min=".00000001" step="any" required></label>
+        <label>Simulierter Einsatz<input id="paper-budget" type="number" min="10" max="1000000" value="100" required></label>
+        <button id="paper-start" class="button primary" type="submit">Test-Bot starten</button>
+        <button id="paper-stop" class="button" type="button" hidden>Auswertung pausieren</button>
+        <button id="paper-refresh" class="button" type="button">Status abrufen</button>
+      </form>
+      <p id="paper-status" class="notice" role="status"></p><div id="paper-summary" class="detail-grid"></div>
+      <p class="local-note">Vor einem Einstieg prüft der Bot den historischen Rücktest. Die Prüfung läuft ungefähr alle fünf Minuten. Ein Bot pro Konto.</p>
+    </section>
+  </div>
+  <section class="panel wide-panel chart-panel">
+    <h2>Coin-Projekt vorbereiten</h2>
+    <p>Wähle ein Thema. Finance Radar füllt einen passenden Entwurf aus, den du bearbeiten kannst.</p>
+    <form id="coin-form" class="coin-fields">
+      <label>Thema<select id="coin-theme"><option value="space">Weltraum</option><option value="animal">Tier-Meme</option><option value="gaming">Gaming</option><option value="community">Community</option></select></label>
+      <label>Eigene Idee (optional)<input id="coin-topic" maxlength="70" placeholder="z. B. Pinguine im All"></label>
+      <button class="button coin-field-wide" id="coin-suggest" type="button">Passende Vorschläge einsetzen</button>
+      <label>Projektname<input id="coin-name" required maxlength="45"></label>
+      <label>Kürzel<input id="coin-symbol" required maxlength="10" pattern="[A-Za-z0-9]{2,10}"></label>
+      <label class="coin-field-wide">Beschreibung<textarea id="coin-purpose" required maxlength="280"></textarea></label>
+      <label>Bildidee und Stil<textarea id="coin-image" required maxlength="300"></textarea></label>
+      <label>X-Beitrag<textarea id="coin-post" required maxlength="280"></textarea></label>
+      <label>Community-Link (optional)<input id="coin-link" type="url" maxlength="240" placeholder="https://…"></label>
+      <label>Startmodus<select id="coin-mode"><option value="normal">Standard · Vorschlag</option><option value="mayhem">Mayhem Mode prüfen</option></select></label>
+      <button class="button primary" type="submit">Entwurf speichern</button>
+      <button class="button" id="coin-copy" type="button" disabled>Entwurf kopieren</button>
+    </form>
+    <p id="coin-status" class="notice" role="status"></p>
+    <p id="coin-draft" class="mono"></p>
+    <p class="local-note">Vor einem Start Namen und Kürzel prüfen, eigene Grafiken verwenden und nur offizielle Links teilen. Der Entwurf wird in diesem Browser gespeichert.</p>
+    <p><a href="https://pump.fun/docs/mayhem-mode" target="_blank" rel="noopener noreferrer">Mayhem Mode bei Pump.fun nachlesen</a></p>
+  </section>
+</div>
+<div id="view-konto" class="app-view" hidden>
+  <section class="intro"><div><h1>Mein Konto</h1><p>Melde dich an, damit deine Einstellungen auch auf deinem Handy verfügbar sind.</p></div></section>
+  <section class="panel wide-panel">
+    <h2>Dein Finance-Radar-Konto</h2><p id="cloud-status" class="notice" role="status">Kontostatus wird geprüft …</p>
+    <p class="local-note">Du meldest dich mit einem Code per E-Mail an. Dein Anzeigename ist frei wählbar. Die Administration sieht E-Mail-Adresse und Zugriffszeiten.</p>
+    <div class="account-controls"><a id="cloud-sign-in" class="button primary" href="/#konto" target="_top" hidden>Konto erstellen oder anmelden</a><a id="cloud-sign-out" class="button" href="/cdn-cgi/access/logout" target="_top" hidden>Abmelden</a><a id="admin-entry" class="button admin-entry" href="#admin" hidden>Admin-Panel öffnen</a><button type="button" id="cloud-import" class="button" hidden>Lokale Daten übernehmen</button><button type="button" id="cloud-reload" class="button" hidden>Kontodaten neu laden</button></div>
+  </section>
+  <div style="height:14px"></div>
+  <div class="view-grid">
+    <section class="panel wide-panel"><h2>Profil</h2><form id="profile-form"><label>Profilname<input id="profile-name" maxlength="40" placeholder="Dein Name" autocomplete="nickname"></label><button type="submit" class="button primary">Speichern</button></form><p id="profile-status" class="notice" role="status"></p><p class="local-note">Ohne Anmeldung bleibt dein Profil in diesem Browser.</p></section>
+    <section class="panel wide-panel"><h2>Design</h2><form id="theme-form" class="theme-options"><label>Farbschema<select id="theme-choice"><option value="schwarz">Schwarz-Weiß</option><option value="hell">Hell</option><option value="nacht">Nachtblau</option><option value="wald">Waldgrün</option><option value="violett">Violett</option><option value="eigen">Eigener Akzent</option></select></label><label>Akzentfarbe<input id="theme-accent" type="color" value="#85dbba"></label></form></section>
+    <section class="panel wide-panel"><h2>Watchlist</h2><ul class="compact-list" id="profile-watch"></ul><p id="profile-watch-empty" class="local-note">Markiere einen Token im Krypto-Bereich mit einem Stern.</p></section>
+    <section class="panel wide-panel"><h2>Preisalarme</h2><ul class="compact-list" id="profile-alerts"></ul><p id="profile-alert-empty" class="local-note">Setze einen Preisalarm in den Details eines Tokens.</p></section>
+  </div>
+</div>
+<div id="view-admin" class="app-view" hidden>
+  <section class="intro"><div><h1>Admin-Panel</h1><p>Verwalte die Registrierung für Finance Radar.</p></div><a class="button admin-entry" href="#konto">Mein Konto</a></section>
+  <section class="panel wide-panel">
+    <p id="admin-status" class="notice" role="status">Berechtigung wird geprüft …</p>
+    <a id="admin-sign-in" class="button primary admin-entry" href="/#admin" target="_top" hidden>Als Admin anmelden</a>
+    <div id="admin-controls" hidden>
+      <div class="detail-grid"><div><span class="detail-label">Gespeicherte Profile</span><strong id="admin-profile-count">–</strong></div><div><span class="detail-label">Neue Registrierungen</span><strong id="admin-registration-state">–</strong></div></div>
+      <form id="admin-settings"><label>Registrierung<select id="admin-registration"><option value="open">Neue Profile erlauben</option><option value="closed">Neue Profile pausieren</option></select></label><button id="admin-save" type="submit" class="button primary">Speichern</button></form>
+      <p class="local-note">Bestehende Konten können sich weiterhin anmelden. Die öffentlichen Kurse bleiben erreichbar.</p>
+      <section class="subpanel chart-panel" aria-labelledby="admin-accounts-title">
+        <div class="summary-line"><h2 id="admin-accounts-title">Angemeldete Konten</h2><button class="button" type="button" id="admin-accounts-refresh">Aktualisieren</button></div>
+        <p id="admin-accounts-status" class="notice" role="status"></p>
+        <div class="table-scroll"><table><thead><tr><th scope="col">Anzeigename</th><th scope="col">E-Mail</th><th scope="col">Erstmals gesehen</th><th scope="col">Zuletzt gesehen</th></tr></thead><tbody id="admin-accounts-rows"></tbody></table></div>
+        <div class="account-controls"><button class="button" type="button" id="admin-accounts-prev" disabled>Zurück</button><button class="button" type="button" id="admin-accounts-next" disabled>Weiter</button></div>
+      </section>
+    </div>
+  </section>
+</div>
+</main>
+<dialog id="welcome-profile" class="panel wide-panel" aria-labelledby="welcome-title" style="color:var(--text);width:min(92vw,460px)">
+  <h2 id="welcome-title">Willkommen bei Finance Radar</h2>
+  <p>Deine E-Mail-Adresse ist bestätigt. Wähle einen Namen für dein Profil.</p>
+  <form id="welcome-profile-form"><label>Anzeigename<input id="welcome-name" required maxlength="40" autocomplete="nickname" placeholder="z. B. Colin"></label><button class="button primary" type="submit">Profil speichern</button></form>
+  <form method="dialog"><button class="button" type="submit">Später</button></form>
+</dialog>
+<dialog id="mobile-token-sheet" class="mobile-sheet" aria-labelledby="mobile-token-title">
+  <div class="mobile-sheet-bar"><h2 id="mobile-token-title">Token-Details</h2><form method="dialog"><button class="button" autofocus>Schließen</button></form></div>
+  <div id="mobile-token-content"></div>
+</dialog>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (cls) node.className = cls; return node; };
+const num = value => value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
+const locale = new Intl.NumberFormat('de-DE',{maximumFractionDigits:1,notation:'compact'});
+const usd = n => n === null ? '–' : '$' + new Intl.NumberFormat('de-DE',{maximumFractionDigits:n < .01 ? 10 : n < 1 ? 5 : 2}).format(n);
+const amount = n => n === null ? '–' : '$' + locale.format(n);
+const pct = n => n === null ? '–' : (n > 0 ? '+' : '') + new Intl.NumberFormat('de-DE',{maximumFractionDigits:2}).format(n) + ' %';
+const tone = n => n === null || n === 0 ? 'muted' : n > 0 ? 'up' : 'down';
+const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+const save = (key, value) => { if(window.radarCloudSave?.(key,value))return; try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+const watch = new Set(read('pump-radar-watch-v1', []));
+let alerts = read('pump-radar-alerts-v1', []);
+let market = [], selected = null, mode = 'live', onlySaved = false, busy = false, lastUpdated = 0;
+let modeGeneration = 0;
+let messageTimer;
+const quoteInterval = 2000;
+const profileInterval = 30000;
+let nextProfileRefresh = 0;
+let discovered = [];
+let retryAt = 0;
+const history = new Map();
+const frames = [['5 Min.','m5'],['1 Std.','h1'],['6 Std.','h6'],['24 Std.','h24']];
+const integer = n => n === null ? '–' : new Intl.NumberFormat('de-DE',{maximumFractionDigits:0}).format(n);
+const poolDate = new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeStyle:'short'});
+const addr = value => typeof value === 'string' && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(value);
+const colors = ['#383838','#4c4c4c','#555555','#575757','#656565','#686868'];
+const sum = (list, field) => list.reduce((acc, item) => acc + (item[field] ?? 0), 0);
+
+function normalize(profiles, pairs) {
+  const allowed = new Set(profiles);
+  const best = new Map();
+  pairs.forEach(p => {
+    const mint = p.baseToken?.address;
+    const dex = String(p.dexId ?? '').toLowerCase();
+    if (p.chainId !== 'solana' || !allowed.has(mint) || !['pumpfun','pumpswap','pump.fun'].includes(dex)) return;
+    const price = num(p.priceUsd), liquidity = num(p.liquidity?.usd);
+    if (price === null || price <= 0 || (best.has(mint) && (best.get(mint).liquidity ?? 0) >= (liquidity ?? 0))) return;
+    const buys = num(p.txns?.h1?.buys), sells = num(p.txns?.h1?.sells);
+    best.set(mint, {
+      mint, dex: dex === 'pumpswap' ? 'PumpSwap' : 'Pump.fun',
+      name: String(p.baseToken.name ?? mint).slice(0,75), symbol: String(p.baseToken.symbol ?? 'TOKEN').slice(0,20),
+      price, liquidity, volume:num(p.volume?.h24), buys, sells, trades:buys === null || sells === null ? null : buys + sells,
+      changes:Object.fromEntries(frames.map(([, key]) => [key,num(p.priceChange?.[key])])),
+      periods:Object.fromEntries(frames.map(([, key]) => [key,{
+        volume:num(p.volume?.[key]), buys:num(p.txns?.[key]?.buys), sells:num(p.txns?.[key]?.sells)
+      }])),
+      marketCap:num(p.marketCap), fdv:num(p.fdv), createdAt:num(p.pairCreatedAt),
+      quoteSymbol:String(p.quoteToken?.symbol ?? '').slice(0,20),
+      pair:addr(p.pairAddress) ? p.pairAddress : null, demo:false
+    });
+  });
+  return [...best.values()];
+}
+
+async function get(endpoint) {
+  const response = await fetch('https://api.dexscreener.com/' + endpoint,{signal:AbortSignal.timeout(12000),cache:'no-store'});
+  if (response.status === 429) {
+    const retrySeconds = Number(response.headers.get('Retry-After'));
+    retryAt = Date.now() + (Number.isFinite(retrySeconds) && retrySeconds > 0 ? retrySeconds * 1000 : profileInterval);
+  }
+  if (!response.ok) throw Error('HTTP ' + response.status);
+  return response.json();
+}
+
+const demos = [
+  ['ORBIT','Orbit Pup',0.00318,448000,1530000,12.4,1105,662],
+  ['SODA','Soda Frog',0.00147,269000,825000,-4.7,509,588],
+  ['NOVA','Nova Otter',0.00862,725000,2010000,8.2,875,640],
+  ['MOCHI','Mochi Pilot',0.00251,121000,334000,3.8,271,205],
+  ['BYTE','Byte Capy',0.000718,92000,245000,-1.8,146,181],
+  ['TIDE','Tide Gecko',0.00415,320000,615000,15.5,684,509],
+  ['KITE','Kite Cat',0.000395,58000,117000,1.1,97,84]
+];
+function demoMarket() {
+  const tick = Math.floor(Date.now()/quoteInterval);
+  return demos.map(([symbol,name,price,liquidity,volume,change,buys,sells], i) => ({
+    mint:'demo-'+symbol,symbol,name,price:price*(1+Math.sin(tick*.7+i)*.013),liquidity,volume,
+    trades:buys+sells,buys,sells,dex:i%3 ? 'PumpSwap' : 'Pump.fun',demo:true,pair:null,
+    changes:{m5:change/3,h1:change,h6:change*2,h24:change*3.4},
+    periods:Object.fromEntries(frames.map(([,key], frame) => {
+      const factor=[.09,1,3,8][frame];
+      return [key,{volume:Math.round(volume*[.02,.12,.42,1][frame]),buys:Math.round(buys*factor),sells:Math.round(sells*factor)}];
+    })),
+    marketCap:price*850000000,fdv:price*1000000000,createdAt:null,quoteSymbol:'SOL'
+  }));
+}
+
+function setStatus(text, live = false) {
+  $('status').textContent = text;
+  feedHealthy=live&&mode==='live'&&market.length>0;
+  updateFeedLamp();
+}
+let feedHealthy=false;
+let exchangeFeedAt=0;
+function updateFeedLamp(){
+  const demoMode=viewIsMarket()&&mode==='demo';
+  const active=!document.hidden&&navigator.onLine!==false&&(viewIsMarket()
+    ?feedHealthy&&Date.now()-lastUpdated<16000
+    :location.hash==='#boerse'&&Date.now()-exchangeFeedAt<22000);
+  $('mode-text').textContent=demoMode?'Demo':active?'Live':'Aus';
+  $('mode-label').classList.toggle('feed-active',active);
+}
+function viewIsMarket(){return !location.hash||location.hash==='#krypto';}
+function notify(text) {
+  clearTimeout(messageTimer);
+  $('toast').textContent = text;
+  $('toast').hidden = false;
+  messageTimer = setTimeout(() => { $('toast').hidden = true; }, 12000);
+}
+function record(rows, at) {
+  rows.forEach(row => {
+    const points = history.get(row.mint) ?? [];
+    if (!points.length || at - points.at(-1).at > 10000) points.push({ at, price: row.price });
+    history.set(row.mint,points.slice(-30));
+  });
+  for (const [mint, points] of history) if (at - points.at(-1).at > 3600000) history.delete(mint);
+}
+function checkAlerts() {
+  const triggered = [];
+  market.forEach(t => alerts.forEach(a => {
+    if (a.mint !== t.mint || a.hit) return;
+    if ((a.direction === 'up' && t.price >= a.target) || (a.direction === 'down' && t.price <= a.target)) {
+      a.hit = true; triggered.push(t.symbol + ' hat ' + usd(a.target) + ' erreicht');
+    }
+  }));
+  if (triggered.length) { save('pump-radar-alerts-v1', alerts); notify(triggered.join(' · ')); }
+}
+async function refresh() {
+  if (busy || (mode === 'live' && Date.now() < retryAt)) return;
+  const generation = modeGeneration;
+  busy = true;
+  $('refresh').disabled = true;
+  if (!lastUpdated) setStatus(mode === 'demo' ? 'Demo mit synthetischen Daten' : 'Marktdaten werden geladen …');
+  try {
+    let rows;
+    if (mode === 'demo') rows = demoMarket();
+    else {
+      if (Date.now() >= nextProfileRefresh) {
+        nextProfileRefresh = Date.now() + profileInterval;
+        try {
+          const profiles = await get('token-profiles/latest/v1');
+          discovered = (Array.isArray(profiles) ? profiles : [profiles]).filter(p=>p?.chainId === 'solana' && addr(p.tokenAddress)).map(p=>p.tokenAddress);
+        } catch (error) {
+          if (!discovered.length || Date.now() < retryAt) throw error;
+        }
+      }
+      if (!discovered.length && !lastUpdated && ![...watch].some(addr)) throw Error('Keine Profile verfügbar');
+      const pinned = [...new Set([...watch, ...alerts.filter(a => !a.hit).map(a => a.mint)])].filter(addr).slice(0,30);
+      const mints = [...new Set([...pinned, ...discovered])].slice(0,60);
+      const batch = [];
+      for (let i=0;i<mints.length;i+=30) batch.push(mints.slice(i,i+30));
+      const data = await Promise.all(batch.map(items=>get('tokens/v1/solana/'+items.join(','))));
+      rows = normalize(mints,data.flat());
+    }
+    if (generation !== modeGeneration) return;
+    market = rows; lastUpdated = Date.now();
+    if (!market.some(t=>t.mint===selected)) selected = market[0]?.mint ?? null;
+    record(market,lastUpdated);
+    checkAlerts();
+    setStatus((mode === 'demo' ? 'Demo · synthetische Daten' : 'Letzter Abruf ' + new Date(lastUpdated).toLocaleTimeString('de-DE') + ' · alle 2 Sek.') +
+      (!rows.length ? ' · Keine passenden Paare im aktuellen Feed' : ''), true);
+    render();
+  } catch {
+    if (generation === modeGeneration) {
+      setStatus(lastUpdated ? 'Abruf fehlgeschlagen. Datenstand ' + new Date(lastUpdated).toLocaleTimeString('de-DE') + '.' : 'Die Marktdaten sind gerade nicht erreichbar. Aktualisiere erneut oder öffne die Demo.');
+      render();
+    }
+  } finally {
+    busy=false; $('refresh').disabled=false;
+    if (generation !== modeGeneration) refresh();
+  }
+}
+
+const tokenSheet=$('mobile-token-sheet');
+const detailHome=$('detail').parentElement;
+const mobileScreen=window.matchMedia?.('(max-width: 700px)');
+let sheetTrigger;
+function pick(t) {
+  const trigger=document.activeElement;
+  selected=t.mint;renderList();
+  if(mobileScreen?.matches&&!tokenSheet.open){
+    sheetTrigger=trigger;
+    $('mobile-token-content').append($('detail'));
+    tokenSheet.showModal();
+  }
+  renderDetail();
+}
+tokenSheet.addEventListener('close',()=>{
+  detailHome.append($('detail'));
+  if(mobileScreen?.matches){
+    if(sheetTrigger?.isConnected)sheetTrigger.focus();
+    else $('search').focus();
+  }
+  sheetTrigger=null;
+  renderDetail();
+});
+mobileScreen?.addEventListener('change',event=>{
+  if(!event.matches&&tokenSheet.open)tokenSheet.close();
+});
+function icon(t) {
+  const node = el('span',t.symbol.slice(0,2).toUpperCase(),'token-icon');
+  node.style.setProperty('--token-color',colors[t.symbol.charCodeAt(0)%colors.length]); node.setAttribute('aria-hidden','true'); return node;
+}
+function star(t) {
+  const button = el('button', watch.has(t.mint)?'★':'☆','star');
+  button.type='button'; button.setAttribute('aria-pressed',String(watch.has(t.mint)));
+  button.setAttribute('aria-label',watch.has(t.mint) ? t.symbol+' aus Watchlist entfernen' : t.symbol+' zur Watchlist hinzufügen');
+  button.onclick=()=>{ if (watch.has(t.mint)) watch.delete(t.mint); else watch.add(t.mint); save('pump-radar-watch-v1',[...watch]); renderList(); renderDetail(); };
+  return button;
+}
+function renderList() {
+  const q=$('search').value.trim().toLowerCase();
+  const sorting=$('sort').value;
+  const score=t=>sorting==='change'?t.changes.h1:t[sorting];
+  const category=$('category').value || 'all';
+  const fits=t=>category==='all'||category===t.dex||(category==='up'&&t.changes.h1>0)||(category==='down'&&t.changes.h1<0);
+  const visible=market.filter(t=>fits(t)&&(!onlySaved||watch.has(t.mint))&&[t.name,t.symbol,t.mint].some(v=>v.toLowerCase().includes(q))).sort((a,b)=>(score(b)??-Infinity)-(score(a)??-Infinity));
+  $('rows').replaceChildren(...visible.map(t=>{
+    const tr=el('tr',undefined,selected===t.mint?'active':'');
+    const button=el('button',undefined,'asset'); button.type='button'; button.onclick=()=>pick(t);
+    const labels=el('span'); labels.append(el('b',t.symbol),el('small',t.name)); button.append(icon(t),labels);
+    const name=el('td'); name.append(button);
+    const action=el('td'); action.append(star(t));
+    tr.append(name,el('td',usd(t.price)),el('td',pct(t.changes.h1),tone(t.changes.h1)),el('td',amount(t.volume)),action);
+    return tr;
+  }));
+  $('empty').hidden=!!visible.length;
+  $('empty').textContent=onlySaved ? 'Keine passenden Tokens in deiner Watchlist.' : q ? 'Keine Tokens passen zu deiner Suche.' : 'Sobald der Feed Daten liefert, erscheinen hier die Tokens.';
+}
+function draw(canvas, points) {
+  const w=canvas.clientWidth,h=canvas.clientHeight,pixel=devicePixelRatio||1;
+  if (!w || !h || points.length<2) return;
+  canvas.width=w*pixel; canvas.height=h*pixel;
+  const ctx=canvas.getContext('2d'); ctx.scale(pixel,pixel);
+  const values=points.map(p=>p.price), min=Math.min(...values), span=Math.max(...values)-min;
+  ctx.strokeStyle='#363636';
+  for (const y of [25,55,85]) {ctx.beginPath();ctx.moveTo(8,y);ctx.lineTo(w-8,y);ctx.stroke();}
+  ctx.strokeStyle=values.at(-1)>=values[0]?'#46dc9a':'#ff7788';ctx.lineWidth=2;ctx.setLineDash(values.at(-1)<values[0]?[5,4]:[]);
+  ctx.beginPath();
+  points.forEach((p,i)=>{
+    const x=9+(w-18)*(p.at-points[0].at)/(points.at(-1).at-points[0].at);
+    const y=span ? h-12-(h-24)*(p.price-min)/span : h/2;
+    if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+  });
+  ctx.stroke();
+}
+function link(title, href) { const a=el('a',title); a.href=href; a.target='_blank'; a.rel='noopener noreferrer'; return a; }
+function statsGrid(items) {
+  const grid=el('div',undefined,'detail-grid');
+  items.forEach(([label,value])=>{
+    const item=el('div');
+    item.append(el('span',label,'detail-label'),el('strong',value,'data-value'));
+    grid.append(item);
+  });
+  return grid;
+}
+function marketBreakdown(t) {
+  const section=el('section',undefined,'subpanel market-breakdown');
+  section.append(el('h3','Handelsdaten nach Zeitraum'));
+  const scroll=el('div',undefined,'table-scroll'), table=el('table'), head=el('thead'), header=el('tr'), body=el('tbody');
+  ['Zeitraum','Kurs','Volumen','Käufe','Verkäufe'].forEach(text=>{
+    const th=el('th',text);th.scope='col';header.append(th);
+  });
+  head.append(header);
+  frames.forEach(([label,key])=>{
+    const row=el('tr'), title=el('th',label), s=t.periods[key];
+    title.scope='row';
+    row.append(title,el('td',pct(t.changes[key]),tone(t.changes[key])),el('td',amount(s.volume)),el('td',integer(s.buys)),el('td',integer(s.sells)));
+    body.append(row);
+  });
+  table.append(head,body);scroll.append(table);section.append(scroll);
+  return section;
+}
+function renderDetail() {
+  const detail=$('detail'), t=market.find(row=>row.mint===selected);
+  if (!t) {detail.replaceChildren(el('p','Wähle einen Token aus, um seine Marktdaten zu sehen.','muted'));return;}
+  const head=el('div',undefined,'panel-head');
+  if(tokenSheet.open)$('mobile-token-title').textContent=t.symbol+' · Details';
+  const title=el('div');title.append(el('h2',t.name+' · '+t.symbol),el('p',t.dex,'detail-label'));
+  const actions=el('div',undefined,'detail-actions');actions.append(star(t));
+  if(t.pair) {
+    const historical=el('button','Chart öffnen','button');
+    historical.type='button';historical.onclick=()=>window.openRadarPairChart?.(t);
+    actions.append(historical);
+    if(!t.demo){
+      const simulation=el('button','Simulieren','button');
+      simulation.type='button';simulation.onclick=()=>window.openPumpSimulation?.(t.pair);
+      actions.append(simulation);
+    }
+  }
+  if (!t.demo && navigator.clipboard) {
+    const copy=el('button','Mint kopieren','button');
+    copy.onclick=async()=>{try {await navigator.clipboard.writeText(t.mint);notify('Mint-Adresse kopiert.');}catch{notify('Die Mint-Adresse steht unter den Token-Details.');}};
+    actions.append(copy);
+  }
+  head.append(title,actions);
+  const summary=el('div');summary.append(el('div',usd(t.price),'detail-price'),el('p',pct(t.changes.h1)+' · letzte Stunde',tone(t.changes.h1)));
+  const bars=el('div',undefined,'bars');
+  const peak=Math.max(1,...frames.map(([,k])=>Math.abs(t.changes[k]??0)));
+  frames.forEach(([name,key])=>{
+    const n=t.changes[key], w=Math.abs(n??0)/peak*50;
+    const row=el('div',undefined,'bar-row'), track=el('div',undefined,'bar-track'), bar=el('div',undefined,'bar');
+    bar.style.width=w+'%';bar.style.left=((n??0)<0?50-w:50)+'%';bar.style.background=(n??0)<0?'var(--loss)':'var(--gain)';
+    track.append(bar);row.append(el('span',name),track,el('span',pct(n),'value '+tone(n)));bars.append(row);
+  });
+  const share=t.trades > 0 ? t.buys/t.trades*100 : null;
+  const grid=statsGrid([['Liquidität',amount(t.liquidity)],['Volumen · 24 Std.',amount(t.volume)],
+    ['Trades · 1 Std.',integer(t.trades)],['Kaufanteil · 1 Std.',share===null?'–':integer(share)+' %']]);
+  const chart=el('div',undefined,'subpanel');chart.append(el('h3','Kurs seit dem Öffnen'));
+  const points=history.get(t.mint)??[];
+  let canvas;
+  if(points.length>1){canvas=el('canvas',undefined,'trend');canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Kursverlauf aus '+points.length+' Abrufen');chart.append(canvas,el('p',points.length+' gespeicherte Abrufe in dieser Ansicht','detail-label'));}
+  else chart.append(el('p','Der Verlauf beginnt mit dem zweiten Abruf.','notice'));
+  const disclosure=(id,label)=>{
+    const node=el('details',undefined,'disclosure');
+    node.id=id;node.open=!!$(id)?.open;node.append(el('summary',label));return node;
+  };
+  const alarm=disclosure('token-alerts','Preisalarm setzen');
+  const form=el('form',undefined,'alert-form'), input=el('input'), side=el('select'), add=el('button','Alarm setzen','button');
+  input.type='number';input.step='any';input.min='0.000000000001';input.required=true;input.placeholder='Ziel in USD';input.setAttribute('aria-label','Alarmziel in USD');
+  side.setAttribute('aria-label','Alarmrichtung');
+  const up=el('option','Ab diesem Kurs'), down=el('option','Bis zu diesem Kurs');up.value='up';down.value='down';side.append(up,down);add.type='submit';form.append(input,side,add);
+  form.onsubmit=e=>{e.preventDefault();const target=Number(input.value);if(!Number.isFinite(target)||target<=0)return;
+    alerts.push({id:Date.now()+Math.random(),mint:t.mint,target,direction:side.value,hit:false});save('pump-radar-alerts-v1',alerts);checkAlerts();renderDetail();};
+  alarm.append(form);
+  const list=el('div',undefined,'alert-list');
+  alerts.filter(a=>a.mint===t.mint).forEach(a=>{
+    const row=el('div',undefined,'alert-item'), remove=el('button','Entfernen','button');
+    remove.onclick=()=>{alerts=alerts.filter(other=>other.id!==a.id);save('pump-radar-alerts-v1',alerts);renderDetail();};
+    row.append(el('span',(a.hit?'Ausgelöst · ':'Aktiv · ')+(a.direction==='up'?'≥ ':'≤ ')+usd(a.target)),remove);list.append(row);
+  });
+  alarm.append(list);
+  const links=el('div',undefined,'links');
+  if (!t.demo) {
+    links.append(link('Auf Pump.fun ansehen','https://pump.fun/coin/'+t.mint));
+    if(t.pair)links.append(link('DEX Screener öffnen','https://dexscreener.com/solana/'+t.pair));
+    const mint=el('span',t.mint,'detail-label');mint.style.overflowWrap='anywhere';links.append(mint);
+  }
+  const previous=detail.querySelector('form input'), focus=previous&&document.activeElement===previous;
+  if (previous?.value) input.value=previous.value;
+  const pool=el('section',undefined,'subpanel pool-data');
+  const created=t.createdAt!==null && t.createdAt>0 && Number.isFinite(new Date(t.createdAt).getTime()) ? poolDate.format(t.createdAt) : '–';
+  pool.append(el('h3','Bewertung und Handelspaar'),statsGrid([
+    ['Marktkapitalisierung',amount(t.marketCap)],['Voll verwässerte Bewertung (FDV)',amount(t.fdv)],
+    ['Paar',t.quoteSymbol?t.symbol+' / '+t.quoteSymbol:'–'],['Paar erstellt',created]
+  ]));
+  const extra=disclosure('token-extra','Weitere Zahlen und Infos');
+  extra.append(marketBreakdown(t),pool,links);
+  detail.replaceChildren(head,summary,bars,grid,chart,alarm,extra);
+  if(focus)input.focus();
+  if(canvas)draw(canvas,points);
+}
+function render() {
+  $('count').textContent=lastUpdated ? market.length : '–';
+  $('volume').textContent=market.length ? amount(sum(market,'volume')) : '–';
+  $('liquidity').textContent=market.length ? amount(sum(market,'liquidity')) : '–';
+  const top=market.filter(t=>t.changes.h1>0).sort((a,b)=>b.changes.h1-a.changes.h1)[0];
+  $('leader').textContent=top ? top.symbol+' '+pct(top.changes.h1) : '–';$('leader').className=top?'up':'';
+  $('ticker').replaceChildren(...market.slice().sort((a,b)=>(b.volume??0)-(a.volume??0)).slice(0,12).map(t=>{
+    const button=el('button');button.type='button';button.onclick=()=>pick(t);
+    button.append(el('b',t.symbol),el('span',usd(t.price)),el('span',pct(t.changes.h1),tone(t.changes.h1)));return button;
+  }));
+  if(!market.length)$('ticker').append(el('span',lastUpdated?'Keine Paare im aktuellen Feed':'Live-Ticker wartet auf Marktdaten','notice'));
+  renderList();
+  if (!$('detail').querySelector('form')?.contains(document.activeElement)) renderDetail();
+}
+function tab(saved) {
+  onlySaved=saved;
+  $('all').setAttribute('aria-pressed',String(!saved));$('saved').setAttribute('aria-pressed',String(saved));renderList();
+}
+$('all').onclick=()=>tab(false);$('saved').onclick=()=>tab(true);
+$('search').oninput=renderList;$('sort').onchange=renderList;$('category').onchange=renderList;
+$('refresh').onclick=refresh;
+$('mode-toggle').onclick=()=>{
+  mode=mode==='live'?'demo':'live';modeGeneration++;market=[];lastUpdated=0;selected=null;
+  $('mode-toggle').textContent=mode==='live'?'Demo öffnen':'Live-Daten öffnen';setStatus(mode==='demo'?'Demo · synthetische Daten':'Marktdaten werden geladen …');render();refresh();
+};
+window.addEventListener('resize',()=>{const canvas=$('detail').querySelector('canvas');if(canvas)draw(canvas,history.get(selected)??[]);});
+window.addEventListener('visibilitychange',()=>{updateFeedLamp();if(!document.hidden)refresh();});
+window.addEventListener('hashchange',updateFeedLamp);
+window.addEventListener('offline',updateFeedLamp);
+setInterval(()=>{updateFeedLamp();if(!document.hidden)refresh();},quoteInterval);
+refresh();
+
+if (location.protocol === 'https:' && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./service-worker.js').catch(error => console.warn('App-Installation:', error));
+  let installPrompt;
+  const install = $('install');
+  const standalone = matchMedia('(display-mode: standalone)');
+  install.hidden = standalone.matches;
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    install.hidden = standalone.matches;
+  });
+  window.addEventListener('appinstalled', () => {
+    install.hidden = true;
+    $('install-help').hidden = true;
+    installPrompt = undefined;
+  });
+  install.onclick = async () => {
+    if (!installPrompt) {
+      $('install-help').hidden = !$('install-help').hidden;
+      return;
+    }
+    const prompt = installPrompt;
+    installPrompt = undefined;
+    await prompt.prompt();
+  };
+}
+</script>
+<script>
+'use strict';
+const views = ['krypto','boerse','aktien','wallet','simulation','konto','admin'];
+const exchangePairs = [
+  ['XXBTZUSD','XBTUSD','BTC','Bitcoin','core'],['XETHZUSD','ETHUSD','ETH','Ethereum','core'],
+  ['SOLUSD','SOLUSD','SOL','Solana','core'],['XXRPZUSD','XRPUSD','XRP','XRP','alt'],
+  ['ADAUSD','ADAUSD','ADA','Cardano','alt'],['XDGUSD','DOGEUSD','DOGE','Dogecoin','alt'],
+  ['USDCUSD','USDCUSD','USDC','USD Coin','stable'],['USDTZUSD','USDTUSD','USDT','Tether','stable']
+];
+let view;
+let exchangeData = {};
+let exchangeUpdated = 0;
+let exchangeLoading = false;
+let walletAddress = read('pump-radar-wallet-v1','');
+let walletGeneration = 0;
+let walletLoaded = false;
+let walletLoading = false;
+
+function renderExchange() {
+  const choice=$('exchange-category').value || 'all';
+  const rows=exchangePairs.filter(([, , , , category])=>choice==='all'||category===choice).map(([key,,symbol,name])=>{
+    const data=exchangeData[key]??{};
+    const last=num(data.c?.[0]), open=num(data.o);
+    const change=last!==null&&open>0?(last/open-1)*100:null;
+    const row=el('tr'), asset=el('th'), button=el('button',symbol+'/USD · '+name,'market-link');
+    button.type='button';button.onclick=()=>window.showRadarExchangeChart?.(key,symbol+'/USD');asset.append(button);
+    asset.scope='row';
+    const low=num(data.l?.[0]), high=num(data.h?.[0]);
+    row.append(asset,el('td',usd(last)),el('td',pct(change),tone(change)),el('td',usd(num(data.b?.[0]))),
+      el('td',usd(num(data.a?.[0]))),el('td',usd(low)+' · '+usd(high)));
+    return row;
+  });
+  $('exchange-rows').replaceChildren(...rows);
+}
+async function loadExchange() {
+  if(exchangeLoading)return;
+  exchangeLoading=true;$('exchange-refresh').disabled=true;
+  if(!exchangeUpdated)$('exchange-status').textContent='Börsenkurse werden geladen …';
+  try{
+    const params=new URLSearchParams({pair:exchangePairs.map(([,pair])=>pair).join(',')});
+    const response=await fetch('https://api.kraken.com/0/public/Ticker?'+params,{signal:AbortSignal.timeout(10000),cache:'no-store'});
+    if(!response.ok)throw Error('Kraken HTTP '+response.status);
+    const data=await response.json();
+    if(data.error?.length||!data.result||!exchangePairs.some(([key])=>data.result[key]))throw Error('Kraken-Daten fehlen');
+    exchangeData=data.result;exchangeUpdated=Date.now();exchangeFeedAt=exchangeUpdated;updateFeedLamp();
+    $('exchange-status').textContent='Kraken · letzter Abruf '+new Date(exchangeUpdated).toLocaleTimeString('de-DE');
+    renderExchange();
+  }catch{
+    exchangeFeedAt=0;updateFeedLamp();
+    $('exchange-status').textContent=exchangeUpdated?'Abruf fehlgeschlagen · Datenstand '+new Date(exchangeUpdated).toLocaleTimeString('de-DE'):'Kraken-Kurse sind gerade nicht erreichbar.';
+  }finally{exchangeLoading=false;$('exchange-refresh').disabled=false;}
+}
+
+const walletPrograms = [
+  'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA',
+  'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb'
+];
+const rpcOrigins = ['https://api.mainnet.solana.com','https://docs-demo.solana-mainnet.quiknode.pro/','https://solana-rpc.publicnode.com'];
+async function walletRpc(method, params) {
+  for(const endpoint of rpcOrigins){
+    try{
+      const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:AbortSignal.timeout(6500)});
+      if(!response.ok)continue;
+      const data=await response.json();
+      if(data.result)return data.result;
+    }catch{}
+  }
+  throw Error('Solana-Daten nicht erreichbar');
+}
+function tokenBalances(results) {
+  const positions=new Map();
+  results.filter(r=>r.status==='fulfilled').forEach(r=>{
+    for (const account of r.value.value) {
+      const info=account.account?.data?.parsed?.info, amount=info?.tokenAmount;
+      if(!addr(info?.mint)||!amount||!/^\d+$/.test(amount.amount)||!Number.isInteger(amount.decimals)||amount.decimals<0||amount.decimals>255)continue;
+      const raw=BigInt(amount.amount);
+      if(raw===0n)continue;
+      const saved=positions.get(info.mint);
+      if(saved&&saved.decimals!==amount.decimals)continue;
+      positions.set(info.mint,{raw:raw+(saved?.raw??0n),decimals:amount.decimals});
+    }
+  });
+  return positions;
+}
+function units(raw, decimals) {
+  const scale=10n**BigInt(decimals);
+  const whole=(raw/scale).toLocaleString('de-DE');
+  const fractional=(raw%scale).toString().padStart(decimals,'0').replace(/0+$/,'');
+  return fractional?whole+','+fractional:whole;
+}
+function drawWallet(balance, positions, partial) {
+  $('wallet-summary').replaceChildren(...statsGrid([
+    ['SOL',balance===null?'–':units(BigInt(balance),9)+' SOL'],
+    ['Token-Bestände',String(positions.size)+(partial?' erfasst':'')]
+  ]).children);
+  $('wallet-rows').replaceChildren(...[...positions].map(([mint,value])=>{
+    const row=el('tr'), cell=el('td');
+    const known=market.find(t=>t.mint===mint);
+    cell.append(link(known?known.symbol+' · '+mint:mint,'https://explorer.solana.com/address/'+mint));
+    row.append(cell,el('td',units(value.raw,value.decimals)));
+    return row;
+  }));
+  $('wallet-empty').hidden=positions.size>0;
+  $('wallet-empty').textContent=partial?'Token-Bestände konnten nur teilweise abgefragt werden.':'Keine Token-Bestände mit Guthaben gefunden.';
+}
+async function loadWalletAddress(address) {
+  if(!addr(address)){$('wallet-status').textContent='Bitte eine gültige öffentliche Solana-Adresse eingeben.';return;}
+  const request=++walletGeneration;
+  walletLoading=true;$('wallet-load').disabled=true;
+  $('wallet-status').textContent='Bestände werden geladen …';
+  $('wallet-summary').replaceChildren();$('wallet-rows').replaceChildren();$('wallet-empty').hidden=true;
+  try{
+    const [sol,...tokens]=await Promise.allSettled([
+      walletRpc('getBalance',[address,{commitment:'confirmed'}]),
+      ...walletPrograms.map(programId=>walletRpc('getTokenAccountsByOwner',[address,{programId},{encoding:'jsonParsed',commitment:'confirmed'}]).then(value=>{
+        if(!Array.isArray(value.value))throw Error('Ungültige Token-Antwort');
+        return value;
+      }))
+    ]);
+    if(request!==walletGeneration)return;
+    const balance=sol.status==='fulfilled'&&Number.isSafeInteger(sol.value.value)&&sol.value.value>=0?sol.value.value:null;
+    if(balance===null&&tokens.every(r=>r.status==='rejected'))throw Error('Wallet-Abfrage fehlgeschlagen');
+    const partial=tokens.some(r=>r.status==='rejected');
+    walletAddress=address;walletLoaded=true;save('pump-radar-wallet-v1',address);
+    $('wallet-clear').hidden=false;
+    drawWallet(balance,tokenBalances(tokens),partial);
+    $('wallet-status').replaceChildren(
+      el('span',(partial||balance===null?'Teilabruf':'Abgerufen')+' · '+new Date().toLocaleTimeString('de-DE')+' · '),
+      link('Adresse im Solana Explorer','https://explorer.solana.com/address/'+address)
+    );
+  }catch{
+    if(request===walletGeneration){$('wallet-status').textContent='Solana-Daten sind gerade nicht erreichbar.';}
+  }finally{if(request===walletGeneration){walletLoading=false;$('wallet-load').disabled=false;}}
+}
+
+function renderProfile() {
+  const label=mint=>market.find(t=>t.mint===mint)?.symbol??mint;
+  function item(text, remove) {
+    const row=el('li'), button=el('button','Entfernen','button');button.type='button';button.onclick=remove;
+    row.append(el('span',text,'mono'),button);return row;
+  }
+  $('profile-watch').replaceChildren(...[...watch].map(mint=>item(label(mint),()=>{
+    watch.delete(mint);save('pump-radar-watch-v1',[...watch]);renderProfile();renderList();renderDetail();
+  })));
+  $('profile-alerts').replaceChildren(...alerts.map(a=>item(label(a.mint)+' · '+(a.direction==='up'?'≥ ':'≤ ')+usd(a.target)+(a.hit?' · ausgelöst':' · aktiv'),()=>{
+    alerts=alerts.filter(other=>other.id!==a.id);save('pump-radar-alerts-v1',alerts);renderProfile();renderDetail();
+  })));
+  $('profile-watch-empty').hidden=watch.size>0;
+  $('profile-alert-empty').hidden=alerts.length>0;
+}
+function openView() {
+  const requested=location.hash.slice(1);
+  view=views.includes(requested)?requested:'krypto';
+  if(view!=='krypto'&&tokenSheet.open)tokenSheet.close();
+  views.forEach(name=>{
+    $('view-'+name).hidden=name!==view;
+    const tab=document.querySelector('[data-view="'+name+'"]');
+    if(name===view)tab?.setAttribute('aria-current','page');else tab?.removeAttribute('aria-current');
+  });
+  if(view==='boerse'){renderExchange();loadExchange();}
+  if(view==='boerse')window.initRadarMarkets?.();
+  if(view==='aktien')window.openRadarStock?.();
+  if(view==='wallet'&&walletAddress&&!walletLoaded&&!walletLoading)loadWalletAddress(walletAddress);
+  if(view==='konto')renderProfile();
+  if(view==='admin')window.openRadarAdmin?.();
+  if(view==='simulation')window.openFinanceSimulation?.();
+  if(view==='krypto'){render();refresh();}
+}
+$('exchange-category').onchange=renderExchange;
+$('exchange-refresh').onclick=loadExchange;
+$('wallet-input').value=walletAddress;
+$('wallet-clear').hidden=!walletAddress;
+$('wallet-form').onsubmit=event=>{event.preventDefault();loadWalletAddress($('wallet-input').value.trim());};
+$('wallet-clear').onclick=()=>{
+  walletGeneration++;walletAddress='';walletLoaded=false;walletLoading=false;
+  save('pump-radar-wallet-v1','');$('wallet-load').disabled=false;
+  $('wallet-input').value='';$('wallet-status').textContent='Adresse entfernt.';$('wallet-clear').hidden=true;
+  $('wallet-summary').replaceChildren();$('wallet-rows').replaceChildren();$('wallet-empty').hidden=false;
+  $('wallet-empty').textContent='Lade eine Adresse, um ihre Bestände zu sehen.';
+};
+$('profile-name').value=read('pump-radar-profile-name-v1','');
+$('profile-form').onsubmit=event=>{
+  event.preventDefault();
+  const name=$('profile-name').value.trim();$('profile-name').value=name;save('pump-radar-profile-name-v1',name);
+  $('profile-status').textContent=name?'Profil gespeichert.':'Profilname entfernt.';
+};
+window.addEventListener('hashchange',openView);
+setInterval(()=>{if(view==='boerse'&&!document.hidden)loadExchange();if(view==='konto'&&!document.hidden)renderProfile();},15000);
+openView();
+</script>
+<dialog id="pair-chart-dialog" class="panel wide-panel" aria-label="Token-Chart" style="color:var(--text);width:min(92vw,1000px);max-width:1000px"><div class="summary-line"><h2 id="pair-chart-title"></h2><form method="dialog" style="margin:0"><button class="button">Schließen</button></form></div><div class="chart-area" id="pair-chart"></div><p class="local-note"><a id="pair-chart-outside" target="_blank" rel="noopener noreferrer">Chart bei DEX Screener öffnen</a></p></dialog>
+<script src="markets.js" defer></script>
+<script src="account.js" defer></script>
+<script src="simulation-core.js" defer></script>
+<script src="simulation.js" defer></script>
+</body>
+</html>

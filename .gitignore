@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.wrangler/
+.openai/
+wrangler.jsonc
+.dev.vars*
+.env*
+*.zip
